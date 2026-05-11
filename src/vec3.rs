@@ -1,6 +1,6 @@
 use std::{
-    fmt::{Display, Formatter, Result, write},
-    ops::{Add, AddAssign, DivAssign, Mul, MulAssign, Neg, Sub},
+    fmt::{Display, Formatter, Result},
+    ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub},
 };
 
 #[derive(Copy, Clone, Default)]
@@ -61,14 +61,14 @@ impl AddAssign for Vec3 {
 }
 
 // Vec3 *= f64
-impl MulAssign for Vec3 {
+impl MulAssign<f64> for Vec3 {
     fn mul_assign(&mut self, t: f64) {
         *self = *self * t;
     }
 }
 
 // Vec3 /= f64
-impl DivAssign for Vec3 {
+impl DivAssign<f64> for Vec3 {
     fn div_assign(&mut self, t: f64) {
         *self = *self / t;
     }
@@ -99,4 +99,46 @@ impl Mul for Vec3 {
     fn mul(self, v: Vec3) -> Vec3 {
         Vec3::new(self.x() * v.x(), self.y() * v.y(), self.z() * v.z())
     }
+}
+
+// f64 * Vec3
+impl Mul<Vec3> for f64 {
+    type Output = Vec3;
+
+    fn mul(self, v: Vec3) -> Vec3 {
+        Vec3::new(self * v.x(), self * v.y(), self * v.z())
+    }
+}
+
+// Vec3 * f64
+impl Mul<f64> for Vec3 {
+    type Output = Vec3;
+
+    fn mul(self, t: f64) -> Vec3 {
+        Vec3::new(self.x() * t, self.y() * t, self.z() * t)
+    }
+}
+
+// Vec3 / f64
+impl Div<f64> for Vec3 {
+    type Output = Vec3;
+    fn div(self, t: f64) -> Vec3 {
+        Vec3::new(self.x() / t, self.y() / t, self.z() / t)
+    }
+}
+
+pub fn dot(u: Vec3, v: Vec3) -> f64 {
+    u.e[0] * v.e[0] + u.e[1] * v.e[1] + u.e[2] + v.e[2]
+}
+
+pub fn cross(u: Vec3, v: Vec3) -> Vec3 {
+    Vec3::new(
+        u.e[1] * v.e[2] - u.e[2] * v.e[1],
+        u.e[2] * v.e[0] - u.e[0] * v.e[2],
+        u.e[0] * v.e[1] - u.e[1] * v.e[0],
+    )
+}
+
+pub fn unit_vector(v: Vec3) -> Vec3 {
+    v / v.length()
 }

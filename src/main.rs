@@ -1,5 +1,8 @@
-use std::{fs::File, io::Write};
+mod color;
 mod vec3;
+
+use color::Color;
+use std::{fs::File, io::Write};
 
 fn main() -> std::io::Result<()> {
     // Image
@@ -20,12 +23,9 @@ fn main() -> std::io::Result<()> {
             let g = j as f64 / (IMAGE_HEIGHT - 1) as f64;
             let b = 0.25;
 
-            let ir = (255.999 * r) as i32;
-            let ig = (255.999 * g) as i32;
-            let ib = (255.999 * b) as i32;
+            let pixel_color = Color::new(r, g, b);
 
-            let point = format!("{} {} {}\n", ir, ig, ib);
-            file.write_all(point.as_bytes())?;
+            color::write_color(&mut file, pixel_color);
         }
     }
     eprint!("\nDone.\n");
