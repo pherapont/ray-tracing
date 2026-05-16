@@ -14,7 +14,7 @@ impl Ray {
         }
     }
 
-    pub fn origin(self) -> Point3 {
+    pub fn origin(&self) -> Point3 {
         self.orig
     }
 
